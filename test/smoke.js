@@ -170,7 +170,10 @@ const check = (ok, msg) => { console.log((ok ? 'PASS ' : 'FAIL ') + msg); if (!o
   await page.goto(url + '#guide');
   await page.waitForTimeout(900);
   check(await page.evaluate(() => document.getElementById('helpPanel').open === true), 'old Guide link opens the editor Help panel');
-  check((await page.locator('.tabs a').count()) === 8, 'menu has 8 tabs');
+  check((await page.locator('.tabs a').count()) === 9, 'menu has 9 tabs');
+  await page.goto(url + '#submit');
+  await page.waitForTimeout(700);
+  check(await page.evaluate(() => !document.getElementById('view-submit').hidden && document.getElementById('submitSubject').textContent.startsWith('[UOS-STORY]')), 'submit page shows the tagged subject');
 
   // mobile
   await page.setViewportSize({ width: 390, height: 844 });

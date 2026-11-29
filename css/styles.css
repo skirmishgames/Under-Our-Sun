@@ -247,3 +247,8 @@ mark { background: color-mix(in srgb, var(--warn) 35%, transparent); color: inhe
 #viewerPos { min-width: 6rem; text-align: center; font-weight: 600; }
 @media (max-width: 480px) { .viewer-nav { gap: 0.4rem; } .viewer-nav .btn { min-width: 0; padding: 0.45rem 0.6rem; } }
 .dcard .thumbs canvas { cursor: zoom-in; }
+
+/* Submit */
+.submit-pick { display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center; margin: 0.6rem 0; }
+.submit-pick select { flex: 1 1 14rem; min-width: 0; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }

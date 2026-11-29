@@ -7,7 +7,7 @@
   <meta name="description" content="Write and print fan-made missions for the Under Our Sun board game.">
   <meta name="theme-color" content="#b5583a">
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/styles.css?v=f2e9eaee">
+  <link rel="stylesheet" href="css/styles.css?v=6e24f09d">
   <script>
     try { var t = localStorage.getItem('uos.theme'); if (t && JSON.parse(t) === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) {}
   </script>
@@ -27,6 +27,7 @@
     <a href="#design" data-tab="design">Design</a>
     <a href="#library" data-tab="library">My missions</a>
     <a href="#print" data-tab="print">Print</a>
+    <a href="#submit" data-tab="submit">Submit</a>
     <span class="tab-sep" aria-hidden="true"></span>
     <a href="#index" data-tab="index">Mission index</a>
     <a href="#stories" data-tab="stories">Stories</a>
@@ -207,6 +208,39 @@
       <div class="index-filters dispatch-filters" id="dispatchFilters" role="group" aria-label="Filter stories"></div>
       <div id="dispatchList" class="mgrid"></div>
       <p class="muted small">Playtest feedback to Ivan: <a href="mailto:skirmishgames.app@gmail.com">skirmishgames.app@gmail.com</a>. Tell us the player count, which characters you used, how long it took, whether you won, and anything that felt unclear or unfair.</p>
+    </section>
+
+    <!-- Submit -->
+    <section id="view-submit" class="view prose submit" hidden>
+      <h1>Submit a story</h1>
+      <p>Wrote a mission you are proud of? Send it in. Good ones are added to the <a href="#stories">Stories</a> page with your name on them, so other groups can play, print and playtest them.</p>
+
+      <h2>1. Finish it</h2>
+      <ul>
+        <li>In the editor, fill in <strong>Author</strong> with the name you want credited.</li>
+        <li>Set <strong>Label</strong> to the story's genre, such as Mystery, Thriller or Drama, and leave the number empty. That is how stories show on their cards.</li>
+        <li>Check that every part ends with a trigger to the next part, and that failure can happen.</li>
+        <li>Set the difficulty marks honestly, and play it at least once if you can.</li>
+        <li>Write everything in your own words. Don't copy text from the rulebook or the official cards.</li>
+      </ul>
+
+      <h2>2. Download the story file</h2>
+      <p>Pick your story from your saved missions and download it. The file ends in <code>.json</code> and holds the whole story, pictures included.</p>
+      <div class="submit-pick">
+        <label for="submitPick" class="sr-only">Your story</label>
+        <select id="submitPick"></select>
+        <button class="btn" type="button" id="submitDownload">Download story file</button>
+      </div>
+      <p class="muted small" id="submitNone" hidden>You have no saved missions yet. Start one in <a href="#library">My missions</a>, or get ideas in <a href="#design">Design</a>.</p>
+      <p class="muted small">You can also do this from <a href="#library">My missions</a>: press <strong>Export</strong> on the mission's tile.</p>
+
+      <h2>3. Email it</h2>
+      <p>Press the button to open an email with the details filled in, then <strong>attach the file</strong> you downloaded in step 2. Email apps can't attach it for you.</p>
+      <p><button class="btn primary" type="button" id="submitEmail">Email my story</button></p>
+      <p class="muted small">No email app? Send it to <a href="mailto:skirmishgames.app@gmail.com">skirmishgames.app@gmail.com</a> with the subject <code id="submitSubject">[UOS-STORY] Story title</code> and the file attached.</p>
+
+      <h2>What happens next</h2>
+      <p>Ivan reads every submission. A story chosen for the site starts as <strong>Needs playtest</strong>, and may get small fixes for card fit or rules wording. You'll be asked before anything goes live, and you keep the rights to your story.</p>
     </section>
 
     <!-- Design -->
@@ -431,7 +465,7 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="vendor/jspdf.umd.min.js?v=f2e9eaee" defer></script>
-  <script type="module" src="js/app.js?v=f2e9eaee"></script>
+  <script src="vendor/jspdf.umd.min.js?v=6e24f09d" defer></script>
+  <script type="module" src="js/app.js?v=6e24f09d"></script>
 </body>
 </html>

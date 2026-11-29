@@ -1,17 +1,17 @@
 // App shell: views, editor, library and print.
-import { DIFFICULTY, MODES, BLOCK_KINDS, HEADING_SUGGESTIONS, ART_PRESETS, ICON_TOKENS, MISSION_TAGS, newMission, newBlock, newPart, normaliseMission, missionName, headerLabel, partLabel, partTotal, uid } from './data/schema.js?v=f2e9eaee';
-import { PATTERNS } from './data/patterns.js?v=f2e9eaee';
-import { ITEMS } from './data/items.js?v=f2e9eaee';
-import { sampleMission } from './data/sample.js?v=f2e9eaee';
-import { renderFront, renderBack, drawIcon, ensureFonts, fitReport } from './render.js?v=f2e9eaee';
-import { fileToDataUrl } from './art.js?v=f2e9eaee';
-import { listMissions, getMission, saveMission, deleteMission, exportPayload, downloadJson, importJson, getSetting, setSetting, slug } from './store.js?v=f2e9eaee';
-import { DISPATCHES, DISPATCH_STATUS, PLAYTESTS_NEEDED } from './data/dispatches.js?v=f2e9eaee';
-import { OFFICIAL_MISSIONS, COMMUNITY_MISSIONS, MISSION_TYPES } from './data/missions-index.js?v=f2e9eaee';
-import { rollSpark } from './data/design.js?v=f2e9eaee';
-import { FAQ, FAQ_TOPICS, FAQ_SOURCES, FAQ_LINKS, CONTENTS_1E } from './data/faq.js?v=f2e9eaee';
-import { renderSheet, buildSheetPdf, ROGUELIKE_TEXT } from './sheet.js?v=f2e9eaee';
-import { buildPdf, PAPERS, layoutFor } from './print.js?v=f2e9eaee';
+import { DIFFICULTY, MODES, BLOCK_KINDS, HEADING_SUGGESTIONS, ART_PRESETS, ICON_TOKENS, MISSION_TAGS, newMission, newBlock, newPart, normaliseMission, missionName, headerLabel, partLabel, partTotal, uid } from './data/schema.js?v=6e24f09d';
+import { PATTERNS } from './data/patterns.js?v=6e24f09d';
+import { ITEMS } from './data/items.js?v=6e24f09d';
+import { sampleMission } from './data/sample.js?v=6e24f09d';
+import { renderFront, renderBack, drawIcon, ensureFonts, fitReport } from './render.js?v=6e24f09d';
+import { fileToDataUrl } from './art.js?v=6e24f09d';
+import { listMissions, getMission, saveMission, deleteMission, exportPayload, downloadJson, importJson, getSetting, setSetting, slug } from './store.js?v=6e24f09d';
+import { DISPATCHES, DISPATCH_STATUS, PLAYTESTS_NEEDED } from './data/dispatches.js?v=6e24f09d';
+import { OFFICIAL_MISSIONS, COMMUNITY_MISSIONS, MISSION_TYPES } from './data/missions-index.js?v=6e24f09d';
+import { rollSpark } from './data/design.js?v=6e24f09d';
+import { FAQ, FAQ_TOPICS, FAQ_SOURCES, FAQ_LINKS, CONTENTS_1E } from './data/faq.js?v=6e24f09d';
+import { renderSheet, buildSheetPdf, ROGUELIKE_TEXT } from './sheet.js?v=6e24f09d';
+import { buildPdf, PAPERS, layoutFor } from './print.js?v=6e24f09d';
 
 const VERSION = '1.0.0';
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -53,7 +53,7 @@ function route() {
   if (tab === 'dispatches') { history.replaceState(null, '', '#stories' + (id ? '/' + id : '')); return route(); }
   // Old links to the Guide open the editor's Help panel.
   if (tab === 'guide') { history.replaceState(null, '', '#edit'); setTimeout(() => { const h = $('#helpPanel'); if (h) { h.open = true; h.scrollIntoView(); } }, 300); return route(); }
-  const views = ['library', 'edit', 'print', 'sheet', 'index', 'stories', 'design', 'faq', 'about'];
+  const views = ['library', 'edit', 'print', 'submit', 'sheet', 'index', 'stories', 'design', 'faq', 'about'];
   const view = views.includes(tab) ? tab : 'library';
   views.forEach(v => { $('#view-' + v).hidden = v !== view; });
   $$('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === (view === 'edit' ? 'library' : view)));
@@ -64,6 +64,7 @@ function route() {
   if (view === 'faq') renderFaq(id);
   if (view === 'index') renderIndex();
   if (view === 'stories') renderDispatches(id);
+  if (view === 'submit') renderSubmit();
   if (view === 'design' && !state.spark) showSpark();
   if (!(view === 'faq' && id)) window.scrollTo(0, 0);
 }
@@ -791,6 +792,68 @@ function renderDispatches(openId) {
     loadDispatch(d).then(m => { renderFront(m, 0, { scale: 4, rounded: true, canvas: front }); renderBack(m, 0, { scale: 4, rounded: true, canvas: back }); }).catch(err => toast(err.message));
   }
   if (openId) { const t = document.getElementById('dispatch-' + openId); if (t) t.scrollIntoView({ block: 'start' }); }
+}
+
+// ---------- submit ----------
+
+// Fixed tags so submissions can be filtered in the inbox: the subject starts with SUBMIT_TAG
+// and the body ends with SUBMIT_HASH.
+const SUBMIT_TAG = '[UOS-STORY]';
+const SUBMIT_HASH = '#uos-story-submission';
+const SUBMIT_TO = 'skirmishgames.app@gmail.com';
+
+function submitMailto(m) {
+  const diff = m ? (DIFFICULTY.find(x => x.value === +m.difficulty) || {}).label : '';
+  const mode = m ? (MODES.find(x => x.value === m.mode) || {}).label : '';
+  const subject = `${SUBMIT_TAG} ${m ? m.title : 'Story title'}`;
+  const body = [
+    'Story submission for the Stories page of underoursun.skirmishgames.app',
+    '',
+    `Title: ${m ? m.title : ''}`,
+    `Author (as credited): ${m ? m.author || '' : ''}`,
+    `Genre: ${m && !String(m.number || '').trim() ? m.label || '' : ''}`,
+    `Difficulty: ${diff || ''}`,
+    `Game mode: ${mode || ''}`,
+    `Players: ${m ? m.players || '' : ''}`,
+    `Playing time: ${m ? m.playtime || '' : ''} minutes`,
+    `Parts: ${m ? m.parts.length : ''}`,
+    `File attached: ${m ? slug(m.title) + '.json' : 'yes'}`,
+    '',
+    'Components needed (base game, Content Pack 01, other):',
+    '',
+    'Playtested? How many times, at what player counts, and how did it go:',
+    '',
+    'Anything else we should know:',
+    '',
+    '',
+    `I agree that this story may be published on the site with my name as author. ${SUBMIT_HASH}`
+  ].join('\n');
+  return { subject, href: `mailto:${SUBMIT_TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}` };
+}
+
+async function renderSubmit() {
+  const missions = (await listMissions()).filter(m => m.author !== 'Mission tool sample').sort((a, b) => String(b.updated).localeCompare(String(a.updated)));
+  const pick = $('#submitPick');
+  const keep = pick.value;
+  pick.replaceChildren(...missions.map(m => el('option', { value: m.id, text: m.title + (m.author ? ` (by ${m.author})` : '') })));
+  if (missions.some(m => m.id === keep)) pick.value = keep;
+  const none = !missions.length;
+  $('#submitNone').hidden = !none;
+  pick.disabled = $('#submitDownload').disabled = none;
+  const current = () => missions.find(m => m.id === pick.value) || null;
+  const update = () => { $('#submitSubject').textContent = submitMailto(current()).subject; };
+  pick.onchange = update;
+  update();
+  $('#submitDownload').onclick = () => {
+    const m = current(); if (!m) return;
+    downloadJson(exportPayload([m]), slug(m.title) + '.json');
+    toast('Downloaded. Attach this file to your email.');
+  };
+  $('#submitEmail').onclick = () => {
+    const m = current();
+    if (m && !m.author) toast('Tip: add your name in Author before sending, so you get credit.', 4000);
+    location.href = submitMailto(m).href;
+  };
 }
 
 // ---------- design ----------
