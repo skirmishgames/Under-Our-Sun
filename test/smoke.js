@@ -170,7 +170,10 @@ const check = (ok, msg) => { console.log((ok ? 'PASS ' : 'FAIL ') + msg); if (!o
   await page.goto(url + '#guide');
   await page.waitForTimeout(900);
   check(await page.evaluate(() => document.getElementById('helpPanel').open === true), 'old Guide link opens the editor Help panel');
-  check((await page.locator('.tabs a').count()) === 10, 'menu has 10 tabs');
+  check((await page.locator('.tabs a').count()) === 11, 'menu has 11 tabs');
+  await page.goto(url + '#tips');
+  await page.waitForTimeout(500);
+  check(await page.evaluate(() => !document.getElementById('view-tips').hidden && document.querySelectorAll('.tiplist li').length > 15), 'tips page shows the survival tips');
   await page.goto(url + '#crafting');
   await page.waitForTimeout(700);
   await page.click('[data-craft=official]');

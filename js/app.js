@@ -1,17 +1,17 @@
 // App shell: views, editor, library and print.
-import { DIFFICULTY, MODES, BLOCK_KINDS, HEADING_SUGGESTIONS, ART_PRESETS, ICON_TOKENS, MISSION_TAGS, newMission, newBlock, newPart, normaliseMission, missionName, headerLabel, partLabel, partTotal, uid } from './data/schema.js?v=ddbf0f7f';
-import { PATTERNS } from './data/patterns.js?v=ddbf0f7f';
-import { ITEMS } from './data/items.js?v=ddbf0f7f';
-import { sampleMission } from './data/sample.js?v=ddbf0f7f';
-import { renderFront, renderBack, drawIcon, ensureFonts, fitReport } from './render.js?v=ddbf0f7f';
-import { fileToDataUrl } from './art.js?v=ddbf0f7f';
-import { listMissions, getMission, saveMission, deleteMission, exportPayload, downloadJson, importJson, getSetting, setSetting, slug } from './store.js?v=ddbf0f7f';
-import { DISPATCHES, DISPATCH_STATUS, PLAYTESTS_NEEDED } from './data/dispatches.js?v=ddbf0f7f';
-import { OFFICIAL_MISSIONS, COMMUNITY_MISSIONS, MISSION_TYPES } from './data/missions-index.js?v=ddbf0f7f';
-import { rollSpark } from './data/design.js?v=ddbf0f7f';
-import { FAQ, FAQ_TOPICS, FAQ_SOURCES, FAQ_LINKS, CONTENTS_1E } from './data/faq.js?v=ddbf0f7f';
-import { renderSheet, buildSheetPdf, ROGUELIKE_TEXT } from './sheet.js?v=ddbf0f7f';
-import { buildPdf, PAPERS, layoutFor } from './print.js?v=ddbf0f7f';
+import { DIFFICULTY, MODES, BLOCK_KINDS, HEADING_SUGGESTIONS, ART_PRESETS, ICON_TOKENS, MISSION_TAGS, newMission, newBlock, newPart, normaliseMission, missionName, headerLabel, partLabel, partTotal, uid } from './data/schema.js?v=3cba4ce2';
+import { PATTERNS } from './data/patterns.js?v=3cba4ce2';
+import { ITEMS } from './data/items.js?v=3cba4ce2';
+import { sampleMission } from './data/sample.js?v=3cba4ce2';
+import { renderFront, renderBack, drawIcon, ensureFonts, fitReport } from './render.js?v=3cba4ce2';
+import { fileToDataUrl } from './art.js?v=3cba4ce2';
+import { listMissions, getMission, saveMission, deleteMission, exportPayload, downloadJson, importJson, getSetting, setSetting, slug } from './store.js?v=3cba4ce2';
+import { DISPATCHES, DISPATCH_STATUS, PLAYTESTS_NEEDED } from './data/dispatches.js?v=3cba4ce2';
+import { OFFICIAL_MISSIONS, COMMUNITY_MISSIONS, MISSION_TYPES } from './data/missions-index.js?v=3cba4ce2';
+import { rollSpark } from './data/design.js?v=3cba4ce2';
+import { FAQ, FAQ_TOPICS, FAQ_SOURCES, FAQ_LINKS, CONTENTS_1E } from './data/faq.js?v=3cba4ce2';
+import { renderSheet, buildSheetPdf, ROGUELIKE_TEXT } from './sheet.js?v=3cba4ce2';
+import { buildPdf, PAPERS, layoutFor } from './print.js?v=3cba4ce2';
 
 const VERSION = '1.0.0';
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -53,7 +53,7 @@ function route() {
   if (tab === 'dispatches') { history.replaceState(null, '', '#stories' + (id ? '/' + id : '')); return route(); }
   // Old links to the Guide open the editor's Help panel.
   if (tab === 'guide') { history.replaceState(null, '', '#edit'); setTimeout(() => { const h = $('#helpPanel'); if (h) { h.open = true; h.scrollIntoView(); } }, 300); return route(); }
-  const views = ['library', 'edit', 'print', 'submit', 'sheet', 'crafting', 'index', 'stories', 'design', 'faq', 'about'];
+  const views = ['library', 'edit', 'print', 'submit', 'sheet', 'crafting', 'tips', 'index', 'stories', 'design', 'faq', 'about'];
   const view = views.includes(tab) ? tab : 'library';
   views.forEach(v => { $('#view-' + v).hidden = v !== view; });
   $$('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === (view === 'edit' ? 'library' : view)));
