@@ -7,7 +7,7 @@
   <meta name="description" content="Write and print fan-made missions for the Under Our Sun board game.">
   <meta name="theme-color" content="#b5583a">
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/styles.css?v=53876b1b">
+  <link rel="stylesheet" href="css/styles.css?v=91ce7407">
   <script>
     try { var t = localStorage.getItem('uos.theme'); if (t && JSON.parse(t) === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) {}
   </script>
@@ -205,7 +205,7 @@
     <!-- Crafting -->
     <section id="view-crafting" class="view crafting" hidden>
       <h1>Crafting reference</h1>
-      <p>Every craftable item, its recipe, trade value and effect on one page. Pick a style and paper size, download the PDF, and print it at 100%. Print-friendly uses a white background to save ink.</p>
+      <p>Every craftable item, its recipe, trade value and effect on one page. Pick a style, the base game or the version with Content Pack 01 items, and your paper size, then download the PDF and print it at 100%. Print-friendly uses a white background to save ink.</p>
       <div class="craft-bar">
         <div class="seg" role="tablist" aria-label="Sheet version" id="craftVersion" hidden>
           <button type="button" data-craft="redesigned" class="on">Redesigned</button>
@@ -215,14 +215,18 @@
           <button type="button" data-cstyle="desert" class="on">Desert</button>
           <button type="button" data-cstyle="light">Print-friendly</button>
         </div>
+        <div class="seg" role="tablist" aria-label="Items">
+          <button type="button" data-cset="base" class="on">Base game</button>
+          <button type="button" data-cset="cp01">With CP01</button>
+        </div>
         <div class="seg" role="tablist" aria-label="Paper size" id="craftPaper">
           <button type="button" data-paper="a4" class="on">A4</button>
           <button type="button" data-paper="letter">Letter</button>
         </div>
-        <a class="btn primary" id="craftDownload" href="assets/crafting/crafting-reference-desert-a4.pdf" download>Download PDF</a>
+        <a class="btn primary" id="craftDownload" href="assets/crafting/crafting-reference-desert-base-a4.pdf" download>Download PDF</a>
       </div>
       <p class="muted small" id="craftNote"></p>
-      <figure class="craft-preview"><img id="craftImg" src="assets/crafting/preview-desert.webp" alt="Crafting reference sheet" width="911" height="1288"></figure>
+      <figure class="craft-preview"><img id="craftImg" src="assets/crafting/preview-desert-base.webp" alt="Crafting reference sheet" width="911" height="1288"></figure>
     </section>
 
     <!-- Dispatches -->
@@ -490,7 +494,7 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="vendor/jspdf.umd.min.js?v=53876b1b" defer></script>
-  <script type="module" src="js/app.js?v=53876b1b"></script>
+  <script src="vendor/jspdf.umd.min.js?v=91ce7407" defer></script>
+  <script type="module" src="js/app.js?v=91ce7407"></script>
 </body>
 </html>

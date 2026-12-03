@@ -1,17 +1,17 @@
 // App shell: views, editor, library and print.
-import { DIFFICULTY, MODES, BLOCK_KINDS, HEADING_SUGGESTIONS, ART_PRESETS, ICON_TOKENS, MISSION_TAGS, newMission, newBlock, newPart, normaliseMission, missionName, headerLabel, partLabel, partTotal, uid } from './data/schema.js?v=53876b1b';
-import { PATTERNS } from './data/patterns.js?v=53876b1b';
-import { ITEMS } from './data/items.js?v=53876b1b';
-import { sampleMission } from './data/sample.js?v=53876b1b';
-import { renderFront, renderBack, drawIcon, ensureFonts, fitReport } from './render.js?v=53876b1b';
-import { fileToDataUrl } from './art.js?v=53876b1b';
-import { listMissions, getMission, saveMission, deleteMission, exportPayload, downloadJson, importJson, getSetting, setSetting, slug } from './store.js?v=53876b1b';
-import { DISPATCHES, DISPATCH_STATUS, PLAYTESTS_NEEDED } from './data/dispatches.js?v=53876b1b';
-import { OFFICIAL_MISSIONS, COMMUNITY_MISSIONS, MISSION_TYPES } from './data/missions-index.js?v=53876b1b';
-import { rollSpark } from './data/design.js?v=53876b1b';
-import { FAQ, FAQ_TOPICS, FAQ_SOURCES, FAQ_LINKS, CONTENTS_1E } from './data/faq.js?v=53876b1b';
-import { renderSheet, buildSheetPdf, ROGUELIKE_TEXT } from './sheet.js?v=53876b1b';
-import { buildPdf, PAPERS, layoutFor } from './print.js?v=53876b1b';
+import { DIFFICULTY, MODES, BLOCK_KINDS, HEADING_SUGGESTIONS, ART_PRESETS, ICON_TOKENS, MISSION_TAGS, newMission, newBlock, newPart, normaliseMission, missionName, headerLabel, partLabel, partTotal, uid } from './data/schema.js?v=91ce7407';
+import { PATTERNS } from './data/patterns.js?v=91ce7407';
+import { ITEMS } from './data/items.js?v=91ce7407';
+import { sampleMission } from './data/sample.js?v=91ce7407';
+import { renderFront, renderBack, drawIcon, ensureFonts, fitReport } from './render.js?v=91ce7407';
+import { fileToDataUrl } from './art.js?v=91ce7407';
+import { listMissions, getMission, saveMission, deleteMission, exportPayload, downloadJson, importJson, getSetting, setSetting, slug } from './store.js?v=91ce7407';
+import { DISPATCHES, DISPATCH_STATUS, PLAYTESTS_NEEDED } from './data/dispatches.js?v=91ce7407';
+import { OFFICIAL_MISSIONS, COMMUNITY_MISSIONS, MISSION_TYPES } from './data/missions-index.js?v=91ce7407';
+import { rollSpark } from './data/design.js?v=91ce7407';
+import { FAQ, FAQ_TOPICS, FAQ_SOURCES, FAQ_LINKS, CONTENTS_1E } from './data/faq.js?v=91ce7407';
+import { renderSheet, buildSheetPdf, ROGUELIKE_TEXT } from './sheet.js?v=91ce7407';
+import { buildPdf, PAPERS, layoutFor } from './print.js?v=91ce7407';
 
 const VERSION = '1.0.0';
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -864,14 +864,14 @@ async function renderSubmit() {
 const OFFICIAL_CRAFTING = false;
 
 const CRAFT_SHEETS = {
-  redesigned: { img: s => `assets/crafting/preview-${s}.webp`, w: 911, h: 1288, pdf: (p, s) => `assets/crafting/crafting-reference-${s}-${p}.pdf`, papers: true,
-    note: 'Fan-made redesign with an icon for every item. Data from the official crafting overview V2.1, including Content Pack 01.' },
+  redesigned: { img: (s, k) => `assets/crafting/preview-${s}-${k}.webp`, w: 911, h: 1288, pdf: (p, s, k) => `assets/crafting/crafting-reference-${s}-${k}-${p}.pdf`, papers: true,
+    note: 'Fan-made redesign with an icon for every item. Data from the official crafting overview V2.1. With CP01 adds the 8 Content Pack 01 items, marked CP01.' },
   official: { img: () => 'assets/crafting/preview-official.webp', w: 1208, h: 1060, pdf: () => 'assets/crafting/crafting-overview-official-v2.1.pdf', papers: false,
     note: 'The official crafting overview V2.1 by tabletopper games, including Content Pack 01. Prints on A4 or Letter in landscape.' }
 };
 
 function renderCrafting() {
-  const st = { sheet: getSetting('craftSheet', 'redesigned'), paper: getSetting('craftPaper', 'a4'), style: getSetting('craftStyle', 'desert') };
+  const st = { sheet: getSetting('craftSheet', 'redesigned'), paper: getSetting('craftPaper', 'a4'), style: getSetting('craftStyle', 'desert'), set: getSetting('craftSet', 'base') };
   if (!OFFICIAL_CRAFTING) st.sheet = 'redesigned';
   $('#craftVersion').hidden = !OFFICIAL_CRAFTING;
   const apply = () => {
@@ -881,15 +881,18 @@ function renderCrafting() {
     $('#craftPaper').hidden = !c.papers;
     $$('[data-cstyle]').forEach(b => b.classList.toggle('on', b.dataset.cstyle === st.style));
     $$('[data-cstyle]')[0].parentElement.hidden = !c.papers;
-    const img = $('#craftImg'); img.src = c.img(st.style); img.width = c.w; img.height = c.h;
+    $$('[data-cset]').forEach(b => b.classList.toggle('on', b.dataset.cset === st.set));
+    $$('[data-cset]')[0].parentElement.hidden = !c.papers;
+    const img = $('#craftImg'); img.src = c.img(st.style, st.set); img.width = c.w; img.height = c.h;
     img.alt = st.sheet === 'official' ? 'Official crafting overview' : 'Redesigned crafting reference';
-    const dl = $('#craftDownload'); dl.href = c.pdf(st.paper, st.style);
-    dl.setAttribute('download', st.sheet === 'official' ? 'under-our-sun-crafting-overview-official.pdf' : `under-our-sun-crafting-reference-${st.style}-${st.paper}.pdf`);
+    const dl = $('#craftDownload'); dl.href = c.pdf(st.paper, st.style, st.set);
+    dl.setAttribute('download', st.sheet === 'official' ? 'under-our-sun-crafting-overview-official.pdf' : `under-our-sun-crafting-reference-${st.style}-${st.set}-${st.paper}.pdf`);
     $('#craftNote').textContent = c.note;
   };
   $$('[data-craft]').forEach(b => { b.onclick = () => { st.sheet = b.dataset.craft; setSetting('craftSheet', st.sheet); apply(); }; });
   $$('[data-paper]').forEach(b => { b.onclick = () => { st.paper = b.dataset.paper; setSetting('craftPaper', st.paper); apply(); }; });
   $$('[data-cstyle]').forEach(b => { b.onclick = () => { st.style = b.dataset.cstyle; setSetting('craftStyle', st.style); apply(); }; });
+  $$('[data-cset]').forEach(b => { b.onclick = () => { st.set = b.dataset.cset; setSetting('craftSet', st.set); apply(); }; });
   apply();
 }
 

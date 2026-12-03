@@ -177,7 +177,9 @@ const check = (ok, msg) => { console.log((ok ? 'PASS ' : 'FAIL ') + msg); if (!o
   await page.click('[data-paper=letter]');
   check(await page.evaluate(() => document.getElementById('craftDownload').getAttribute('href').endsWith('letter.pdf')), 'crafting offers the Letter PDF');
   await page.click('[data-cstyle=light]');
-  check(await page.evaluate(() => document.getElementById('craftDownload').getAttribute('href').endsWith('light-letter.pdf') && document.getElementById('craftImg').src.includes('preview-light')), 'crafting switches to the print-friendly style');
+  check(await page.evaluate(() => document.getElementById('craftDownload').getAttribute('href').endsWith('light-base-letter.pdf') && document.getElementById('craftImg').src.includes('preview-light-base')), 'crafting switches to the print-friendly style');
+  await page.click('[data-cset=cp01]');
+  check(await page.evaluate(() => document.getElementById('craftDownload').getAttribute('href').endsWith('light-cp01-letter.pdf')), 'crafting switches to the CP01 version');
   await page.goto(url + '#submit');
   await page.waitForTimeout(700);
   check(await page.evaluate(() => !document.getElementById('view-submit').hidden && document.getElementById('submitSubject').textContent.startsWith('[UOS-STORY]')), 'submit page shows the tagged subject');
