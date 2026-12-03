@@ -270,7 +270,8 @@ mark { background: color-mix(in srgb, var(--warn) 35%, transparent); color: inhe
 .tip-grid { columns: 3 290px; column-gap: 0.9rem; }
 .tip-grid .tip-card { break-inside: avoid; margin-bottom: 0.9rem; display: block; }
 .tip-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 0.8rem 0.9rem 0.4rem; scroll-margin-top: 4.5rem; }
-.tip-card h2 { display: flex; align-items: center; gap: 0.6rem; font-size: 1.1rem; margin: 0 0 0.5rem; }
+.tip-card h2 { display: flex; align-items: center; gap: 0.6rem; font-size: 1.1rem; margin: 0 0 0.3rem; }
+.tip-quote { font-style: italic; color: var(--muted); font-size: 0.9rem; margin: 0 0 0.5rem; }
 .tip-badge { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--accent); flex: none; }
 .tip-badge .ti { background: var(--accent-ink, #fff); width: 1.5rem; height: 1.5rem; }
 .tip-card ul { list-style: none; margin: 0; padding: 0; }

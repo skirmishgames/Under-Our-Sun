@@ -1,7 +1,7 @@
 // Canvas card renderer. All positions are in millimetres.
 // Front: 70 x 120 mm portrait. Back: 120 x 70 mm landscape.
-import { DIFFICULTY, MODES, BLOCK_KINDS, ICON_TOKENS, missionName, headerLabel, partLabel, partTotal } from './data/schema.js?v=ce129474';
-import { drawPreset, loadImage, drawCover } from './art.js?v=ce129474';
+import { DIFFICULTY, MODES, BLOCK_KINDS, ICON_TOKENS, missionName, headerLabel, partLabel, partTotal } from './data/schema.js?v=ae17fe14';
+import { drawPreset, loadImage, drawCover } from './art.js?v=ae17fe14';
 
 export const CARD_W = 70;
 export const CARD_H = 120;

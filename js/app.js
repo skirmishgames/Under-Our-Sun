@@ -1,17 +1,17 @@
 // App shell: views, editor, library and print.
-import { DIFFICULTY, MODES, BLOCK_KINDS, HEADING_SUGGESTIONS, ART_PRESETS, ICON_TOKENS, MISSION_TAGS, newMission, newBlock, newPart, normaliseMission, missionName, headerLabel, partLabel, partTotal, uid } from './data/schema.js?v=ce129474';
-import { PATTERNS } from './data/patterns.js?v=ce129474';
-import { ITEMS } from './data/items.js?v=ce129474';
-import { sampleMission } from './data/sample.js?v=ce129474';
-import { renderFront, renderBack, drawIcon, ensureFonts, fitReport } from './render.js?v=ce129474';
-import { fileToDataUrl } from './art.js?v=ce129474';
-import { listMissions, getMission, saveMission, deleteMission, exportPayload, downloadJson, importJson, getSetting, setSetting, slug } from './store.js?v=ce129474';
-import { DISPATCHES, DISPATCH_STATUS, PLAYTESTS_NEEDED } from './data/dispatches.js?v=ce129474';
-import { OFFICIAL_MISSIONS, COMMUNITY_MISSIONS, MISSION_TYPES } from './data/missions-index.js?v=ce129474';
-import { rollSpark } from './data/design.js?v=ce129474';
-import { FAQ, FAQ_TOPICS, FAQ_SOURCES, FAQ_LINKS, CONTENTS_1E } from './data/faq.js?v=ce129474';
-import { renderSheet, buildSheetPdf, ROGUELIKE_TEXT } from './sheet.js?v=ce129474';
-import { buildPdf, PAPERS, layoutFor } from './print.js?v=ce129474';
+import { DIFFICULTY, MODES, BLOCK_KINDS, HEADING_SUGGESTIONS, ART_PRESETS, ICON_TOKENS, MISSION_TAGS, newMission, newBlock, newPart, normaliseMission, missionName, headerLabel, partLabel, partTotal, uid } from './data/schema.js?v=ae17fe14';
+import { PATTERNS } from './data/patterns.js?v=ae17fe14';
+import { ITEMS } from './data/items.js?v=ae17fe14';
+import { sampleMission } from './data/sample.js?v=ae17fe14';
+import { renderFront, renderBack, drawIcon, ensureFonts, fitReport } from './render.js?v=ae17fe14';
+import { fileToDataUrl } from './art.js?v=ae17fe14';
+import { listMissions, getMission, saveMission, deleteMission, exportPayload, downloadJson, importJson, getSetting, setSetting, slug } from './store.js?v=ae17fe14';
+import { DISPATCHES, DISPATCH_STATUS, PLAYTESTS_NEEDED } from './data/dispatches.js?v=ae17fe14';
+import { OFFICIAL_MISSIONS, COMMUNITY_MISSIONS, MISSION_TYPES } from './data/missions-index.js?v=ae17fe14';
+import { rollSpark } from './data/design.js?v=ae17fe14';
+import { FAQ, FAQ_TOPICS, FAQ_SOURCES, FAQ_LINKS, CONTENTS_1E } from './data/faq.js?v=ae17fe14';
+import { renderSheet, buildSheetPdf, ROGUELIKE_TEXT } from './sheet.js?v=ae17fe14';
+import { buildPdf, PAPERS, layoutFor } from './print.js?v=ae17fe14';
 
 const VERSION = '1.0.0';
 const $ = (sel, root = document) => root.querySelector(sel);
