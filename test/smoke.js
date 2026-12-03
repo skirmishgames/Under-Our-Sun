@@ -173,7 +173,9 @@ const check = (ok, msg) => { console.log((ok ? 'PASS ' : 'FAIL ') + msg); if (!o
   check((await page.locator('.tabs a').count()) === 10, 'menu has 10 tabs');
   await page.goto(url + '#crafting');
   await page.waitForTimeout(700);
-  check(await page.evaluate(() => document.getElementById('craftVersion').hidden), 'official crafting sheet stays hidden');
+  await page.click('[data-craft=official]');
+  check(await page.evaluate(() => document.getElementById('craftDownload').getAttribute('href').includes('official') && document.getElementById('craftPaper').hidden), 'crafting switches to the official sheet');
+  await page.click('[data-craft=redesigned]');
   await page.click('[data-paper=letter]');
   check(await page.evaluate(() => document.getElementById('craftDownload').getAttribute('href').endsWith('letter.pdf')), 'crafting offers the Letter PDF');
   await page.click('[data-cstyle=light]');

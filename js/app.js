@@ -1,17 +1,17 @@
 // App shell: views, editor, library and print.
-import { DIFFICULTY, MODES, BLOCK_KINDS, HEADING_SUGGESTIONS, ART_PRESETS, ICON_TOKENS, MISSION_TAGS, newMission, newBlock, newPart, normaliseMission, missionName, headerLabel, partLabel, partTotal, uid } from './data/schema.js?v=91ce7407';
-import { PATTERNS } from './data/patterns.js?v=91ce7407';
-import { ITEMS } from './data/items.js?v=91ce7407';
-import { sampleMission } from './data/sample.js?v=91ce7407';
-import { renderFront, renderBack, drawIcon, ensureFonts, fitReport } from './render.js?v=91ce7407';
-import { fileToDataUrl } from './art.js?v=91ce7407';
-import { listMissions, getMission, saveMission, deleteMission, exportPayload, downloadJson, importJson, getSetting, setSetting, slug } from './store.js?v=91ce7407';
-import { DISPATCHES, DISPATCH_STATUS, PLAYTESTS_NEEDED } from './data/dispatches.js?v=91ce7407';
-import { OFFICIAL_MISSIONS, COMMUNITY_MISSIONS, MISSION_TYPES } from './data/missions-index.js?v=91ce7407';
-import { rollSpark } from './data/design.js?v=91ce7407';
-import { FAQ, FAQ_TOPICS, FAQ_SOURCES, FAQ_LINKS, CONTENTS_1E } from './data/faq.js?v=91ce7407';
-import { renderSheet, buildSheetPdf, ROGUELIKE_TEXT } from './sheet.js?v=91ce7407';
-import { buildPdf, PAPERS, layoutFor } from './print.js?v=91ce7407';
+import { DIFFICULTY, MODES, BLOCK_KINDS, HEADING_SUGGESTIONS, ART_PRESETS, ICON_TOKENS, MISSION_TAGS, newMission, newBlock, newPart, normaliseMission, missionName, headerLabel, partLabel, partTotal, uid } from './data/schema.js?v=ddbf0f7f';
+import { PATTERNS } from './data/patterns.js?v=ddbf0f7f';
+import { ITEMS } from './data/items.js?v=ddbf0f7f';
+import { sampleMission } from './data/sample.js?v=ddbf0f7f';
+import { renderFront, renderBack, drawIcon, ensureFonts, fitReport } from './render.js?v=ddbf0f7f';
+import { fileToDataUrl } from './art.js?v=ddbf0f7f';
+import { listMissions, getMission, saveMission, deleteMission, exportPayload, downloadJson, importJson, getSetting, setSetting, slug } from './store.js?v=ddbf0f7f';
+import { DISPATCHES, DISPATCH_STATUS, PLAYTESTS_NEEDED } from './data/dispatches.js?v=ddbf0f7f';
+import { OFFICIAL_MISSIONS, COMMUNITY_MISSIONS, MISSION_TYPES } from './data/missions-index.js?v=ddbf0f7f';
+import { rollSpark } from './data/design.js?v=ddbf0f7f';
+import { FAQ, FAQ_TOPICS, FAQ_SOURCES, FAQ_LINKS, CONTENTS_1E } from './data/faq.js?v=ddbf0f7f';
+import { renderSheet, buildSheetPdf, ROGUELIKE_TEXT } from './sheet.js?v=ddbf0f7f';
+import { buildPdf, PAPERS, layoutFor } from './print.js?v=ddbf0f7f';
 
 const VERSION = '1.0.0';
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -861,7 +861,7 @@ async function renderSubmit() {
 
 // The official overview stays off until the publisher agrees to it being hosted here.
 // To turn it on: set OFFICIAL_CRAFTING to true and add its PDF and preview to assets/crafting.
-const OFFICIAL_CRAFTING = false;
+const OFFICIAL_CRAFTING = true;
 
 const CRAFT_SHEETS = {
   redesigned: { img: (s, k) => `assets/crafting/preview-${s}-${k}.webp`, w: 911, h: 1288, pdf: (p, s, k) => `assets/crafting/crafting-reference-${s}-${k}-${p}.pdf`, papers: true,

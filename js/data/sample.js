@@ -1,5 +1,5 @@
 // Sample mission shipped with the tool. Original text written for the tool.
-import { newBlock, newPart, SCHEMA_VERSION } from './schema.js?v=91ce7407';
+import { newBlock, newPart, SCHEMA_VERSION } from './schema.js?v=ddbf0f7f';
 
 export function sampleMission() {
   const now = new Date().toISOString();
