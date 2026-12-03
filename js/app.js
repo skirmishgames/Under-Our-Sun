@@ -1,17 +1,17 @@
 // App shell: views, editor, library and print.
-import { DIFFICULTY, MODES, BLOCK_KINDS, HEADING_SUGGESTIONS, ART_PRESETS, ICON_TOKENS, MISSION_TAGS, newMission, newBlock, newPart, normaliseMission, missionName, headerLabel, partLabel, partTotal, uid } from './data/schema.js?v=6e24f09d';
-import { PATTERNS } from './data/patterns.js?v=6e24f09d';
-import { ITEMS } from './data/items.js?v=6e24f09d';
-import { sampleMission } from './data/sample.js?v=6e24f09d';
-import { renderFront, renderBack, drawIcon, ensureFonts, fitReport } from './render.js?v=6e24f09d';
-import { fileToDataUrl } from './art.js?v=6e24f09d';
-import { listMissions, getMission, saveMission, deleteMission, exportPayload, downloadJson, importJson, getSetting, setSetting, slug } from './store.js?v=6e24f09d';
-import { DISPATCHES, DISPATCH_STATUS, PLAYTESTS_NEEDED } from './data/dispatches.js?v=6e24f09d';
-import { OFFICIAL_MISSIONS, COMMUNITY_MISSIONS, MISSION_TYPES } from './data/missions-index.js?v=6e24f09d';
-import { rollSpark } from './data/design.js?v=6e24f09d';
-import { FAQ, FAQ_TOPICS, FAQ_SOURCES, FAQ_LINKS, CONTENTS_1E } from './data/faq.js?v=6e24f09d';
-import { renderSheet, buildSheetPdf, ROGUELIKE_TEXT } from './sheet.js?v=6e24f09d';
-import { buildPdf, PAPERS, layoutFor } from './print.js?v=6e24f09d';
+import { DIFFICULTY, MODES, BLOCK_KINDS, HEADING_SUGGESTIONS, ART_PRESETS, ICON_TOKENS, MISSION_TAGS, newMission, newBlock, newPart, normaliseMission, missionName, headerLabel, partLabel, partTotal, uid } from './data/schema.js?v=53876b1b';
+import { PATTERNS } from './data/patterns.js?v=53876b1b';
+import { ITEMS } from './data/items.js?v=53876b1b';
+import { sampleMission } from './data/sample.js?v=53876b1b';
+import { renderFront, renderBack, drawIcon, ensureFonts, fitReport } from './render.js?v=53876b1b';
+import { fileToDataUrl } from './art.js?v=53876b1b';
+import { listMissions, getMission, saveMission, deleteMission, exportPayload, downloadJson, importJson, getSetting, setSetting, slug } from './store.js?v=53876b1b';
+import { DISPATCHES, DISPATCH_STATUS, PLAYTESTS_NEEDED } from './data/dispatches.js?v=53876b1b';
+import { OFFICIAL_MISSIONS, COMMUNITY_MISSIONS, MISSION_TYPES } from './data/missions-index.js?v=53876b1b';
+import { rollSpark } from './data/design.js?v=53876b1b';
+import { FAQ, FAQ_TOPICS, FAQ_SOURCES, FAQ_LINKS, CONTENTS_1E } from './data/faq.js?v=53876b1b';
+import { renderSheet, buildSheetPdf, ROGUELIKE_TEXT } from './sheet.js?v=53876b1b';
+import { buildPdf, PAPERS, layoutFor } from './print.js?v=53876b1b';
 
 const VERSION = '1.0.0';
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -53,7 +53,7 @@ function route() {
   if (tab === 'dispatches') { history.replaceState(null, '', '#stories' + (id ? '/' + id : '')); return route(); }
   // Old links to the Guide open the editor's Help panel.
   if (tab === 'guide') { history.replaceState(null, '', '#edit'); setTimeout(() => { const h = $('#helpPanel'); if (h) { h.open = true; h.scrollIntoView(); } }, 300); return route(); }
-  const views = ['library', 'edit', 'print', 'submit', 'sheet', 'index', 'stories', 'design', 'faq', 'about'];
+  const views = ['library', 'edit', 'print', 'submit', 'sheet', 'crafting', 'index', 'stories', 'design', 'faq', 'about'];
   const view = views.includes(tab) ? tab : 'library';
   views.forEach(v => { $('#view-' + v).hidden = v !== view; });
   $$('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === (view === 'edit' ? 'library' : view)));
@@ -65,6 +65,7 @@ function route() {
   if (view === 'index') renderIndex();
   if (view === 'stories') renderDispatches(id);
   if (view === 'submit') renderSubmit();
+  if (view === 'crafting') renderCrafting();
   if (view === 'design' && !state.spark) showSpark();
   if (!(view === 'faq' && id)) window.scrollTo(0, 0);
 }
@@ -854,6 +855,42 @@ async function renderSubmit() {
     if (m && !m.author) toast('Tip: add your name in Author before sending, so you get credit.', 4000);
     location.href = submitMailto(m).href;
   };
+}
+
+// ---------- crafting ----------
+
+// The official overview stays off until the publisher agrees to it being hosted here.
+// To turn it on: set OFFICIAL_CRAFTING to true and add its PDF and preview to assets/crafting.
+const OFFICIAL_CRAFTING = false;
+
+const CRAFT_SHEETS = {
+  redesigned: { img: s => `assets/crafting/preview-${s}.webp`, w: 911, h: 1288, pdf: (p, s) => `assets/crafting/crafting-reference-${s}-${p}.pdf`, papers: true,
+    note: 'Fan-made redesign with an icon for every item. Data from the official crafting overview V2.1, including Content Pack 01.' },
+  official: { img: () => 'assets/crafting/preview-official.webp', w: 1208, h: 1060, pdf: () => 'assets/crafting/crafting-overview-official-v2.1.pdf', papers: false,
+    note: 'The official crafting overview V2.1 by tabletopper games, including Content Pack 01. Prints on A4 or Letter in landscape.' }
+};
+
+function renderCrafting() {
+  const st = { sheet: getSetting('craftSheet', 'redesigned'), paper: getSetting('craftPaper', 'a4'), style: getSetting('craftStyle', 'desert') };
+  if (!OFFICIAL_CRAFTING) st.sheet = 'redesigned';
+  $('#craftVersion').hidden = !OFFICIAL_CRAFTING;
+  const apply = () => {
+    const c = CRAFT_SHEETS[st.sheet] || CRAFT_SHEETS.redesigned;
+    $$('[data-craft]').forEach(b => b.classList.toggle('on', b.dataset.craft === st.sheet));
+    $$('[data-paper]').forEach(b => b.classList.toggle('on', b.dataset.paper === st.paper));
+    $('#craftPaper').hidden = !c.papers;
+    $$('[data-cstyle]').forEach(b => b.classList.toggle('on', b.dataset.cstyle === st.style));
+    $$('[data-cstyle]')[0].parentElement.hidden = !c.papers;
+    const img = $('#craftImg'); img.src = c.img(st.style); img.width = c.w; img.height = c.h;
+    img.alt = st.sheet === 'official' ? 'Official crafting overview' : 'Redesigned crafting reference';
+    const dl = $('#craftDownload'); dl.href = c.pdf(st.paper, st.style);
+    dl.setAttribute('download', st.sheet === 'official' ? 'under-our-sun-crafting-overview-official.pdf' : `under-our-sun-crafting-reference-${st.style}-${st.paper}.pdf`);
+    $('#craftNote').textContent = c.note;
+  };
+  $$('[data-craft]').forEach(b => { b.onclick = () => { st.sheet = b.dataset.craft; setSetting('craftSheet', st.sheet); apply(); }; });
+  $$('[data-paper]').forEach(b => { b.onclick = () => { st.paper = b.dataset.paper; setSetting('craftPaper', st.paper); apply(); }; });
+  $$('[data-cstyle]').forEach(b => { b.onclick = () => { st.style = b.dataset.cstyle; setSetting('craftStyle', st.style); apply(); }; });
+  apply();
 }
 
 // ---------- design ----------

@@ -7,7 +7,7 @@
   <meta name="description" content="Write and print fan-made missions for the Under Our Sun board game.">
   <meta name="theme-color" content="#b5583a">
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/styles.css?v=6e24f09d">
+  <link rel="stylesheet" href="css/styles.css?v=53876b1b">
   <script>
     try { var t = localStorage.getItem('uos.theme'); if (t && JSON.parse(t) === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) {}
   </script>
@@ -32,6 +32,7 @@
     <a href="#index" data-tab="index">Mission index</a>
     <a href="#stories" data-tab="stories">Stories</a>
     <a href="#sheet" data-tab="sheet">Survivor log</a>
+    <a href="#crafting" data-tab="crafting">Crafting</a>
     <a href="#faq" data-tab="faq">FAQ</a>
     <span class="tab-sep" aria-hidden="true"></span>
     <a href="#about" data-tab="about">About</a>
@@ -199,6 +200,29 @@
       <div id="indexCommunityHead"><h2>Fan-made missions</h2>
       <p class="muted small">Missions written by players and shared in the community, not printed in the box. Missions 13 and 14 above were written by community members and printed in Content Pack 01, so the Community filter shows them too. New missions written for this site are on the <a href="#stories">Stories</a> page.</p></div>
       <div id="indexCommunity" class="mgrid"></div>
+    </section>
+
+    <!-- Crafting -->
+    <section id="view-crafting" class="view crafting" hidden>
+      <h1>Crafting reference</h1>
+      <p>Every craftable item, its recipe, trade value and effect on one page. Pick a style and paper size, download the PDF, and print it at 100%. Print-friendly uses a white background to save ink.</p>
+      <div class="craft-bar">
+        <div class="seg" role="tablist" aria-label="Sheet version" id="craftVersion" hidden>
+          <button type="button" data-craft="redesigned" class="on">Redesigned</button>
+          <button type="button" data-craft="official">Official</button>
+        </div>
+        <div class="seg" role="tablist" aria-label="Sheet style">
+          <button type="button" data-cstyle="desert" class="on">Desert</button>
+          <button type="button" data-cstyle="light">Print-friendly</button>
+        </div>
+        <div class="seg" role="tablist" aria-label="Paper size" id="craftPaper">
+          <button type="button" data-paper="a4" class="on">A4</button>
+          <button type="button" data-paper="letter">Letter</button>
+        </div>
+        <a class="btn primary" id="craftDownload" href="assets/crafting/crafting-reference-desert-a4.pdf" download>Download PDF</a>
+      </div>
+      <p class="muted small" id="craftNote"></p>
+      <figure class="craft-preview"><img id="craftImg" src="assets/crafting/preview-desert.webp" alt="Crafting reference sheet" width="911" height="1288"></figure>
     </section>
 
     <!-- Dispatches -->
@@ -434,6 +458,7 @@
         <li>Barlow and Barlow Condensed fonts by Jeremy Tribby, SIL Open Font License.</li>
         <li>PDF output by jsPDF, MIT License.</li>
         <li>Card layout and default scenes drawn for this tool.</li>
+        <li>Crafting reference icons from <a href="https://game-icons.net" target="_blank" rel="noopener">game-icons.net</a> by Delapouite, Lorc, Skoll and sbed, CC BY 3.0.</li>
       </ul>
       <h2>Made by</h2>
       <p>Ivan, a fan of skirmish and indie games. Find me on BoardGameGeek as <a href="https://boardgamegeek.com/profile/slyfoxbgg" target="_blank" rel="noopener">slyfoxbgg</a>.</p>
@@ -465,7 +490,7 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="vendor/jspdf.umd.min.js?v=6e24f09d" defer></script>
-  <script type="module" src="js/app.js?v=6e24f09d"></script>
+  <script src="vendor/jspdf.umd.min.js?v=53876b1b" defer></script>
+  <script type="module" src="js/app.js?v=53876b1b"></script>
 </body>
 </html>

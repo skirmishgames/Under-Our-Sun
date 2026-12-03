@@ -170,7 +170,14 @@ const check = (ok, msg) => { console.log((ok ? 'PASS ' : 'FAIL ') + msg); if (!o
   await page.goto(url + '#guide');
   await page.waitForTimeout(900);
   check(await page.evaluate(() => document.getElementById('helpPanel').open === true), 'old Guide link opens the editor Help panel');
-  check((await page.locator('.tabs a').count()) === 9, 'menu has 9 tabs');
+  check((await page.locator('.tabs a').count()) === 10, 'menu has 10 tabs');
+  await page.goto(url + '#crafting');
+  await page.waitForTimeout(700);
+  check(await page.evaluate(() => document.getElementById('craftVersion').hidden), 'official crafting sheet stays hidden');
+  await page.click('[data-paper=letter]');
+  check(await page.evaluate(() => document.getElementById('craftDownload').getAttribute('href').endsWith('letter.pdf')), 'crafting offers the Letter PDF');
+  await page.click('[data-cstyle=light]');
+  check(await page.evaluate(() => document.getElementById('craftDownload').getAttribute('href').endsWith('light-letter.pdf') && document.getElementById('craftImg').src.includes('preview-light')), 'crafting switches to the print-friendly style');
   await page.goto(url + '#submit');
   await page.waitForTimeout(700);
   check(await page.evaluate(() => !document.getElementById('view-submit').hidden && document.getElementById('submitSubject').textContent.startsWith('[UOS-STORY]')), 'submit page shows the tagged subject');

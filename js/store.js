@@ -1,5 +1,5 @@
 // Browser storage: IndexedDB for missions, localStorage for small settings.
-import { normaliseMission, uid } from './data/schema.js?v=6e24f09d';
+import { normaliseMission, uid } from './data/schema.js?v=53876b1b';
 
 const DB_NAME = 'uos-missions';
 const STORE = 'missions';
