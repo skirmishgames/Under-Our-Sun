@@ -1,9 +1,9 @@
 // Survivor log: a roguelike save card for tracking one character between missions.
 // Card is 135 x 100 mm, four to a landscape Letter or A4 page.
-import { ensureFonts, roundRect, hexagon } from './render.js?v=3cba4ce2';
-import { drawPreset } from './art.js?v=3cba4ce2';
-import { ICON_TOKENS } from './data/schema.js?v=3cba4ce2';
-import { PAPERS } from './print.js?v=3cba4ce2';
+import { ensureFonts, roundRect, hexagon } from './render.js?v=ce129474';
+import { drawPreset } from './art.js?v=ce129474';
+import { ICON_TOKENS } from './data/schema.js?v=ce129474';
+import { PAPERS } from './print.js?v=ce129474';
 
 export const SHEET_W = 135;
 export const SHEET_H = 100;
